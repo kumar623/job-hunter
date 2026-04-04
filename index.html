@@ -457,7 +457,7 @@ function getFilteredJobs(){
     const ms=activeSourceFilter==='all'||src.includes(activeSourceFilter);
     let md;if(activeDateFilter==='all')md=true;else if(activeDateFilter==='last24h')md=jd===today||jd===yesterday;else md=jd===activeDateFilter;
     const q=searchQuery.toLowerCase();
-    return ms&&md&&(!q||(j.title||'').toLowerCase().includes(q)||(j.company||'').toLowerCase().includes(q)||(j.location||'').toLowerCase().includes(q)||(j.matched_role||''').toLowerCase().includes(q)||(j.snippet||'').toLowerCase().includes(q));
+    return ms&&md&&(!q||(j.title||'').toLowerCase().includes(q)||(j.company||'').toLowerCase().includes(q)||(j.location||'').toLowerCase().includes(q)||(j.matched_role||'').toLowerCase().includes(q)||(j.snippet||'').toLowerCase().includes(q));
   });
 }
 
