@@ -87,7 +87,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;b
 .search-box:focus{border-color:#38bdf8}
 .search-box::placeholder{color:#64748b}
 .filter-btn{padding:.5rem .9rem;border:1px solid #334155;border-radius:8px;background:#1e293b;color:#94a3b8;cursor:pointer;font-size:.78rem;transition:all .2s;white-space:nowrap}
-.filter-btn:hover,.silter-btn.active{background:#38bdf8;color:#0f172a;border-color:#38bdf8}
+.filter-btn:hover,.filter-btn.active{background:#38bdf8;color:#0f172a;border-color:#38bdf8}
 
 /* Platform breakdown */
 .platform-breakdown{max-width:1400px;margin:0 auto;padding:.5rem 2rem;display:flex;gap:.4rem;flex-wrap:wrap;justify-content:center}
@@ -457,7 +457,7 @@ function getFilteredJobs(){
     const ms=activeSourceFilter==='all'||src.includes(activeSourceFilter);
     let md;if(activeDateFilter==='all')md=true;else if(activeDateFilter==='last24h')md=jd===today||jd===yesterday;else md=jd===activeDateFilter;
     const q=searchQuery.toLowerCase();
-    return ms&&md&&(!q||(j.title||'').toLowerCase().includes(q)||(j.company||'').toLowerCase().includes(q)||(j.location||'').toLowerCase().includes(q)||(j.matched_role||'').toLowerCase().includes(q)||(j.snippet||'').toLowerCase().includes(q));
+    return ms&&md&&(!q||(j.title||'').toLowerCase().includes(q)||(j.company||'').toLowerCase().includes(q)||(j.location||'').toLowerCase().includes(q)||(j.matched_role||''').toLowerCase().includes(q)||(j.snippet||'').toLowerCase().includes(q));
   });
 }
 
@@ -475,26 +475,11 @@ function renderJobs(){
     const ds=jd?Math.floor((new Date()-new Date(jd+'T00:00:00'))/864e5):null;
     const dl=ds===0?'Today':ds===1?'Yesterday':ds!==null?ds+'d ago':'';
     const isFav=userFavorites.has(j.id);
-    return '<div class="job-card"><button class="fav-btn '+(isFav?'faved':'')+'" onclick="toggleFavorite('+j.id+')" title="'+(isFav?'Remove from favorites':'Add to favorites')+'">'+(isFav?'\u2665':'\u2661')+'</button><div class="badges">'+nb+rcb+sb+rb+'</div><div class="title">'+j.title+'</div><div class="company">'+j.company+'</div><div class="location">'+(j.location||'Sweden')+'</div><div class="snippet">'+(j.snippet||'')+'</div><div class="meta-row"><span>Posted: '+pd+'</span><span>'+dl+'</span></div><div class="card-actions"><a class="btn-apply" href="'+j.url+'" target="_blank" rel="noopener">Apply Now</a></div></div>';
+    const dateLabel=j.posted_date?'Posted: ':'Discovered: ';
+    return '<div class="job-card"><button class="fav-btn '+(isFav?'faved':'')+'" onclick="toggleFavorite('+j.id+')" title="'+(isFav?'Remove from favorites':'Add to favorites')+'">'+(isFav?'\u2665':'\u2661')+'</button><div class="badges">'+nb+rcb+sb+rb+'</div><div class="title">'+j.title+'</div><div class="company">'+j.company+'</div><div class="location">'+(j.location||'Sweden')+'</div><div class="snippet">'+(j.snippet||'')+'</div><div class="meta-row"><span>'+dateLabel+pd+'</span><span>'+dl+'</span></div><div class="card-actions"><a class="btn-apply" href="'+j.url+'" target="_blank" rel="noopener">Apply Now</a></div></div>';
   }).join('');
 }
 
 // ââ EVENT LISTENERS ââ
 document.getElementById('searchBox').addEventListener('input',e=>{searchQuery=e.target.value;renderJobs()});
-document.getElementById('loginPassword').addEventListener('keydown',e=>{if(e.key==='Enter')handleLogin()});
-
-// Close profile panel on outside click
-document.addEventListener('click',e=>{
-  const panel=document.getElementById('profilePanel');
-  const avatar=document.getElementById('avatarBtn');
-  if(panel.classList.contains('open')&&!panel.contains(e.target)&&e.target!==avatar){
-    panel.classList.remove('open');
-  }
-});
-
-// ââ START ââ
-checkSession();
-setInterval(fetchJobs,60000);
-</script>
-</body>
-</html>
+document.getElementById('loginPassword').addEventListener('keydown',e=>{if(e.key==='Enter')handleLfövâÒ° ¢òò6Æ÷6R&öfÆRæVÂöâ÷WG6FR6Æ6°¦Fö7VÖVçBæFDWfVçDÆ7FVæW"v6Æ6²rÆSÓç°¢6öç7BæVÃÖFö7VÖVçBævWDVÆVÖVçD'Bw&öfÆUæVÂr°¢6öç7BfF#ÖFö7VÖVçBævWDVÆVÖVçD'BvfF$'Fâr°¢bæVÂæ6Æ74Æ7Bæ6öçFç2v÷VârbbæVÂæ6öçFç2RçF&vWBbfRçF&vWBÓÖfF"°¢æVÂæ6Æ74Æ7Bç&VÖ÷fRv÷Vâr°¢Ð§Ò° ¢òò)H)H5D%B)H)H ¦6V6µ6W76öâ°§6WDçFW'fÂfWF6¦ö'2Ãc°£Â÷67&Cà£Âö&öGà£ÂöFÖÃà 
